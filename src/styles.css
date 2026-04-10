@@ -1,0 +1,142 @@
+/* MY WICCLAW — Global Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+  user-select: none;
+}
+
+/* App root: flex column, transparent */
+.app-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  position: relative;
+}
+
+/* Drag handle: 20px strip at top, enables window dragging */
+.drag-handle {
+  width: 100%;
+  height: 20px;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+  cursor: grab;
+}
+
+/* Canvas fills remaining space */
+canvas {
+  flex: 1;
+  min-height: 0;
+  display: block;
+}
+
+/* ── Status Overlay ─────────────────────────────────────── */
+.status-overlay {
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(0, 255, 136, 0.25);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 0 8px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  backdrop-filter: blur(4px);
+}
+
+.state-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 2px 6px;
+  align-self: flex-start;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.status-label {
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.08em;
+  min-width: 48px;
+  text-transform: uppercase;
+  font-size: 9px;
+}
+
+.status-value {
+  color: #e0e0e0;
+  font-size: 10px;
+}
+
+.status-value.ok {
+  color: #00ff88;
+}
+
+.status-value.warn {
+  color: #ffcc00;
+}
+
+.ws-row {
+  margin-top: 2px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ws-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ws-connected {
+  background: #00ff88;
+  box-shadow: 0 0 4px #00ff88;
+}
+
+.ws-disconnected {
+  background: #555;
+}
+
+.last-update {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 8px;
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+web/node_modules/
+web/dist/
+.env
+*.log
+.DS_Store
+Thumbs.db
