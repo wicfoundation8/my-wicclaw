@@ -42,6 +42,32 @@ a:hover { text-decoration: underline; }
   font-size: 16px; font-weight: 900;
   letter-spacing: 0.2em;
   color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-scorpion {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 6px #ff2222);
+  animation: scorpion-pulse 3s ease-in-out infinite;
+}
+
+.hero-scorpion-wrap {
+  margin-bottom: 16px;
+}
+
+.hero-scorpion {
+  width: 180px;
+  height: 180px;
+  filter: drop-shadow(0 0 18px #ff2222) drop-shadow(0 0 36px #aa000088);
+  animation: scorpion-pulse 3s ease-in-out infinite;
+}
+
+@keyframes scorpion-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px #ff2222) drop-shadow(0 0 20px #aa000066); }
+  50%       { filter: drop-shadow(0 0 20px #ff4444) drop-shadow(0 0 40px #ff222288); }
 }
 .nav-links { display: flex; gap: 28px; font-size: 13px; }
 .nav-links a { color: var(--muted); }

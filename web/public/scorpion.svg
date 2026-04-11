@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="bodyGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4444"/>
+      <stop offset="60%" stop-color="#ff2222"/>
+      <stop offset="100%" stop-color="#990000"/>
+    </radialGradient>
+    <radialGradient id="clawGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff5555"/>
+      <stop offset="100%" stop-color="#aa0000"/>
+    </radialGradient>
+    <radialGradient id="segGrad" cx="40%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#ff3333"/>
+      <stop offset="100%" stop-color="#880000"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ── TAIL segments (arching up and over) ─────────────────────── -->
+  <!-- Tail base seg 1 -->
+  <ellipse cx="210" cy="245" rx="18" ry="13" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-20 210 245)" filter="url(#glow)"/>
+  <!-- Tail seg 2 -->
+  <ellipse cx="235" cy="218" rx="16" ry="12" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-45 235 218)" filter="url(#glow)"/>
+  <!-- Tail seg 3 -->
+  <ellipse cx="252" cy="190" rx="15" ry="11" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-70 252 190)" filter="url(#glow)"/>
+  <!-- Tail seg 4 -->
+  <ellipse cx="258" cy="160" rx="14" ry="10" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-85 258 160)" filter="url(#glow)"/>
+  <!-- Tail seg 5 -->
+  <ellipse cx="252" cy="132" rx="13" ry="9" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-100 252 132)" filter="url(#glow)"/>
+  <!-- Tail seg 6 (metasoma) -->
+  <ellipse cx="238" cy="108" rx="14" ry="10" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-120 238 108)" filter="url(#glow)"/>
+  <!-- Tail seg 7 -->
+  <ellipse cx="218" cy="90" rx="13" ry="9" fill="url(#segGrad)" stroke="#ff2222" stroke-width="1" transform="rotate(-140 218 90)"/>
+
+  <!-- Telson (bulb before stinger) -->
+  <ellipse cx="200" cy="75" rx="15" ry="12" fill="url(#bodyGrad)" stroke="#ff4444" stroke-width="1.5" filter="url(#strongGlow)"/>
+
+  <!-- Stinger -->
+  <path d="M200 65 C195 50 185 38 178 28 C185 32 198 42 205 58 Z" fill="#ff2222" stroke="#ff5555" stroke-width="1" filter="url(#strongGlow)"/>
+  <path d="M200 65 C205 50 212 38 218 30 C212 35 203 48 200 65 Z" fill="#dd0000" stroke="#ff4444" stroke-width="0.5"/>
+
+  <!-- ── TAIL CURVE path (decorative swirl lines) ──────────────────── -->
+  <path d="M200 240 Q220 220 240 195 Q258 165 258 140 Q255 115 238 100 Q220 85 200 70"
+        stroke="#ff3333" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="3,4"/>
+
+  <!-- ── BODY (cephalothorax + abdomen) ───────────────────────────── -->
+  <!-- Abdomen segments -->
+  <ellipse cx="175" cy="255" rx="28" ry="16" fill="url(#segGrad)" stroke="#ff3333" stroke-width="1.5"/>
+  <ellipse cx="168" cy="235" rx="26" ry="14" fill="url(#segGrad)" stroke="#ff3333" stroke-width="1.5"/>
+  <ellipse cx="164" cy="217" rx="25" ry="13" fill="url(#segGrad)" stroke="#ff3333" stroke-width="1.5"/>
+
+  <!-- Cephalothorax (main body) -->
+  <ellipse cx="162" cy="200" rx="38" ry="28" fill="url(#bodyGrad)" stroke="#ff4444" stroke-width="2" filter="url(#glow)"/>
+
+  <!-- Body detail lines -->
+  <line x1="145" y1="185" x2="145" y2="215" stroke="#ff5555" stroke-width="1" opacity="0.5"/>
+  <line x1="162" y1="178" x2="162" y2="222" stroke="#ff5555" stroke-width="1" opacity="0.5"/>
+  <line x1="179" y1="185" x2="179" y2="215" stroke="#ff5555" stroke-width="1" opacity="0.5"/>
+
+  <!-- Eyes -->
+  <circle cx="153" cy="191" r="4" fill="#ff0000" filter="url(#strongGlow)"/>
+  <circle cx="171" cy="191" r="4" fill="#ff0000" filter="url(#strongGlow)"/>
+  <circle cx="153" cy="191" r="2" fill="#ffaaaa"/>
+  <circle cx="171" cy="191" r="2" fill="#ffaaaa"/>
+
+  <!-- ── LEGS (4 pairs) ────────────────────────────────────────────── -->
+  <!-- Left legs -->
+  <path d="M138 195 Q118 185 100 175 Q88 170 80 162" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M136 202 Q115 196 96 192 Q82 190 70 186" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M138 210 Q118 208 100 210 Q86 212 74 216" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M140 218 Q122 220 106 226 Q92 232 82 238" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Left leg tips -->
+  <circle cx="80" cy="162" r="3" fill="#ff2222"/>
+  <circle cx="70" cy="186" r="3" fill="#ff2222"/>
+  <circle cx="74" cy="216" r="3" fill="#ff2222"/>
+  <circle cx="82" cy="238" r="3" fill="#ff2222"/>
+
+  <!-- Right legs -->
+  <path d="M186 195 Q206 185 224 175 Q236 170 244 162" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M188 202 Q209 196 228 192 Q242 190 254 186" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M186 210 Q206 208 224 210 Q238 212 250 216" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M184 218 Q202 220 218 226 Q232 232 242 238" stroke="#cc0000" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Right leg tips -->
+  <circle cx="244" cy="162" r="3" fill="#ff2222"/>
+  <circle cx="254" cy="186" r="3" fill="#ff2222"/>
+  <circle cx="250" cy="216" r="3" fill="#ff2222"/>
+  <circle cx="242" cy="238" r="3" fill="#ff2222"/>
+
+  <!-- ── PEDIPALPS / CLAWS ─────────────────────────────────────────── -->
+  <!-- Left arm -->
+  <path d="M138 192 Q118 178 105 168 Q96 160 90 152" stroke="#dd0000" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Left claw upper -->
+  <path d="M90 152 Q80 140 72 135 Q65 132 62 138 Q60 144 68 150 Q76 155 88 152 Z" fill="url(#clawGrad)" stroke="#ff4444" stroke-width="1.5" filter="url(#glow)"/>
+  <!-- Left claw lower -->
+  <path d="M90 152 Q82 158 76 165 Q70 172 72 178 Q76 183 83 178 Q90 172 90 162 Z" fill="url(#clawGrad)" stroke="#ff4444" stroke-width="1.5" filter="url(#glow)"/>
+  <!-- Left claw gap -->
+  <path d="M90 152 Q85 152 83 156 Q82 160 85 162" stroke="#330000" stroke-width="2" fill="none"/>
+
+  <!-- Right arm -->
+  <path d="M186 192 Q206 178 219 168 Q228 160 234 152" stroke="#dd0000" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Right claw upper -->
+  <path d="M234 152 Q244 140 252 135 Q259 132 262 138 Q264 144 256 150 Q248 155 236 152 Z" fill="url(#clawGrad)" stroke="#ff4444" stroke-width="1.5" filter="url(#glow)"/>
+  <!-- Right claw lower -->
+  <path d="M234 152 Q242 158 248 165 Q254 172 252 178 Q248 183 241 178 Q234 172 234 162 Z" fill="url(#clawGrad)" stroke="#ff4444" stroke-width="1.5" filter="url(#glow)"/>
+  <!-- Right claw gap -->
+  <path d="M234 152 Q239 152 241 156 Q242 160 239 162" stroke="#330000" stroke-width="2" fill="none"/>
+
+  <!-- ── DECORATIVE SWIRLS ─────────────────────────────────────────── -->
+  <path d="M62 138 Q55 130 58 122 Q62 116 68 120" stroke="#ff2222" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M262 138 Q269 130 266 122 Q262 116 256 120" stroke="#ff2222" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M72 178 Q60 185 58 194 Q60 200 67 197" stroke="#ff2222" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M252 178 Q264 185 266 194 Q264 200 257 197" stroke="#ff2222" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+  <!-- Tail swirl decorations -->
+  <path d="M258 158 Q270 152 272 142 Q270 134 264 138" stroke="#ff3333" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M178 28 Q170 20 172 12 Q176 6 182 10" stroke="#ff3333" stroke-width="1.5" fill="none" opacity="0.7"/>
+</svg>

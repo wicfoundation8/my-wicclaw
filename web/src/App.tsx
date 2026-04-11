@@ -59,7 +59,10 @@ export default function App(): JSX.Element {
     <div className="page">
       {/* ── Nav ───────────────────────────────────────────── */}
       <nav className="nav">
-        <span className="nav-logo">MY WICCLAW</span>
+        <span className="nav-logo">
+          <img src="/scorpion.svg" alt="Scorpion" className="nav-scorpion" />
+          MY WICCLAW
+        </span>
         <div className="nav-links">
           <a href="#features">Features</a>
           <a href="#avatar">Live Demo</a>
@@ -71,6 +74,9 @@ export default function App(): JSX.Element {
       <section className="hero">
         <div className="hero-text">
           <div className="badge">WicChain Protocol · Phase 2</div>
+          <div className="hero-scorpion-wrap">
+            <img src="/scorpion.svg" alt="MY WICCLAW Scorpion" className="hero-scorpion" />
+          </div>
           <h1>
             MY<br />
             <span className="gradient-text">WICCLAW</span>
