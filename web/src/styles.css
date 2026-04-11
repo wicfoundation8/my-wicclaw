@@ -1,16 +1,57 @@
-/* MY WICCLAW — Web Landing Page */
+/* ═══════════════════════════════════════════════════════════════
+   MY WICCLAW — Signature Color System
+   Base DNA:  WicChain Foundation (obsidian + gold)
+   Remix:     WICCLAW Scorpion (crimson-gold fusion, volcanic depth)
+   ═══════════════════════════════════════════════════════════════ */
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --green:  #00ff88;
-  --cyan:   #00ccff;
-  --yellow: #ffcc00;
-  --red:    #ff4444;
-  --bg:     #050a0f;
-  --bg2:    #0a1520;
-  --border: rgba(0,255,136,0.15);
-  --text:   #e0e8f0;
-  --muted:  rgba(224,232,240,0.45);
+  /* ── WicChain Foundation DNA ─────────────────────────────── */
+  --wic-obsidian:   #050509;       /* from --bg-dark */
+  --wic-void:       #0a0a11;       /* from --bg-card */
+  --wic-soft:       #11111a;       /* from --bg-soft */
+  --wic-gold:       #f7b733;       /* from --gold */
+  --wic-gold-light: #fceabb;       /* from gold-gradient end */
+  --wic-gold-deep:  #d88c00;       /* from glow-wicchain */
+
+  /* ── WICCLAW Scorpion Remix ──────────────────────────────── */
+  --clw-crimson:    #d42b2b;       /* scorpion body — deep, not electric */
+  --clw-ember:      #ff5c1a;       /* transition — gold meets red */
+  --clw-stinger:    #ff2222;       /* stinger tip — pure threat */
+
+  /* ── Fusion Palette (the magic) ─────────────────────────── */
+  /* Primary glow: Gold-to-crimson — WicChain warmth + WICCLAW danger */
+  --primary:        #f7b733;       /* gold — trust, protocol */
+  --primary-hot:    #ff8c00;       /* amber — the crossover point */
+  --accent:         #d42b2b;       /* crimson — threat, power */
+  --accent-bright:  #ff5c1a;       /* ember — energy, motion */
+
+  /* Hero gradient: sunrise over obsidian */
+  --grad-hero:      linear-gradient(135deg, #f7b733 0%, #ff8c00 45%, #d42b2b 100%);
+  --grad-gold:      linear-gradient(90deg, #fceabb 0%, #f7b733 50%, #d88c00 100%);
+  --grad-fire:      linear-gradient(135deg, #d42b2b 0%, #ff8c00 50%, #f7b733 100%);
+  --grad-card:      linear-gradient(160deg, rgba(247,183,51,0.06) 0%, rgba(212,43,43,0.04) 100%);
+
+  /* ── Backgrounds (WicChain depth) ───────────────────────── */
+  --bg:             #050509;
+  --bg2:            #0a0a12;
+  --bg-card:        #0d0d16;
+  --bg-nav:         rgba(5,5,9,0.92);
+
+  /* ── Text ────────────────────────────────────────────────── */
+  --text:           #f9fbff;       /* from --text-main */
+  --muted:          #a0a4b8;       /* from --text-muted */
+
+  /* ── Borders & Shadows ───────────────────────────────────── */
+  --border:         rgba(247,183,51,0.12);
+  --border-hot:     rgba(247,183,51,0.35);
+  --border-red:     rgba(212,43,43,0.25);
+  --shadow-gold:    0 0 40px rgba(247,183,51,0.2);
+  --shadow-fire:    0 0 40px rgba(212,43,43,0.2);
+  --shadow-card:    0 24px 60px rgba(0,0,0,0.6);
+
+  /* ── Typography ──────────────────────────────────────────── */
   --font-mono: 'Share Tech Mono', monospace;
   --font-head: 'Orbitron', monospace;
 }
@@ -23,57 +64,50 @@ body {
   font-family: var(--font-mono);
   line-height: 1.6;
   overflow-x: hidden;
+  /* Subtle texture: WicChain radial warmth from center */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(247,183,51,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(212,43,43,0.05) 0%, transparent 50%);
 }
 
-a { color: var(--green); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--accent-bright); text-decoration: none; }
 
-/* ── Nav ─────────────────────────────────────────────────── */
+/* ── Nav ──────────────────────────────────────────────────────── */
 .nav {
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 32px;
-  background: rgba(5,10,15,0.85);
+  background: var(--bg-nav);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
+
 .nav-logo {
   font-family: var(--font-head);
-  font-size: 16px; font-weight: 900;
-  letter-spacing: 0.2em;
-  color: var(--green);
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  font-size: 15px; font-weight: 900;
+  letter-spacing: 0.22em;
+  display: flex; align-items: center; gap: 10px;
+  /* Gold gradient text — WicChain signature */
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .nav-scorpion {
-  width: 32px;
-  height: 32px;
-  filter: drop-shadow(0 0 6px #ff2222);
-  animation: scorpion-pulse 3s ease-in-out infinite;
+  width: 32px; height: 32px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 5px rgba(212,43,43,0.8));
+  animation: scorpion-glow 3s ease-in-out infinite;
 }
 
-.hero-scorpion-wrap {
-  margin-bottom: 16px;
-}
+.nav-links { display: flex; gap: 28px; font-size: 12px; letter-spacing: 0.06em; }
+.nav-links a { color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover { color: var(--primary); }
 
-.hero-scorpion {
-  width: 180px;
-  height: 180px;
-  filter: drop-shadow(0 0 18px #ff2222) drop-shadow(0 0 36px #aa000088);
-  animation: scorpion-pulse 3s ease-in-out infinite;
-}
-
-@keyframes scorpion-pulse {
-  0%, 100% { filter: drop-shadow(0 0 8px #ff2222) drop-shadow(0 0 20px #aa000066); }
-  50%       { filter: drop-shadow(0 0 20px #ff4444) drop-shadow(0 0 40px #ff222288); }
-}
-.nav-links { display: flex; gap: 28px; font-size: 13px; }
-.nav-links a { color: var(--muted); }
-.nav-links a:hover { color: var(--green); text-decoration: none; }
-
-/* ── Hero ─────────────────────────────────────────────────── */
+/* ── Hero ─────────────────────────────────────────────────────── */
 .hero {
   min-height: 92vh;
   display: grid;
@@ -83,188 +117,288 @@ a:hover { text-decoration: underline; }
   padding: 60px 5vw 40px;
   max-width: 1200px;
   margin: 0 auto;
+  position: relative;
+}
+
+/* Decorative orbs behind hero — WicChain style */
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  left: -200px; top: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle, rgba(247,183,51,0.06) 0%, transparent 65%);
+  pointer-events: none;
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  right: 60px; bottom: -100px;
+  background: radial-gradient(circle, rgba(212,43,43,0.06) 0%, transparent 65%);
+  pointer-events: none;
+  border-radius: 50%;
 }
 
 .badge {
   display: inline-block;
-  font-size: 11px; letter-spacing: 0.15em;
-  color: var(--cyan); border: 1px solid rgba(0,204,255,0.3);
-  padding: 4px 12px; border-radius: 20px;
-  margin-bottom: 20px;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  background: rgba(247,183,51,0.08);
+  color: var(--primary);
+  border: 1px solid rgba(247,183,51,0.25);
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+.hero-scorpion-wrap { margin-bottom: 20px; }
+
+.hero-scorpion {
+  width: 170px; height: 170px;
+  filter: drop-shadow(0 0 16px rgba(212,43,43,0.7)) drop-shadow(0 0 40px rgba(247,183,51,0.2));
+  animation: scorpion-glow 3s ease-in-out infinite;
 }
 
 .hero-text h1 {
   font-family: var(--font-head);
-  font-size: clamp(56px, 8vw, 100px);
+  font-size: clamp(52px, 8vw, 96px);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 0.88;
   letter-spacing: -0.02em;
   margin-bottom: 24px;
+  color: var(--text);
 }
 
+/* The signature gradient text — gold → ember → crimson */
 .gradient-text {
-  background: linear-gradient(135deg, var(--green), var(--cyan));
+  background: var(--grad-hero);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .hero-sub {
-  font-size: 16px; color: var(--muted);
-  max-width: 460px; line-height: 1.8;
+  font-size: 15px; color: var(--muted);
+  max-width: 460px; line-height: 1.85;
   margin-bottom: 36px;
 }
 
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 
+/* Primary CTA — WicChain gold gradient button */
 .btn-primary {
   display: inline-block;
-  background: var(--green); color: #000;
-  font-family: var(--font-head); font-size: 13px; font-weight: 700;
+  background: linear-gradient(90deg, #fce74f 0%, #d88c00 100%);
+  color: #000;
+  font-family: var(--font-head); font-size: 12px; font-weight: 700;
   letter-spacing: 0.1em;
-  padding: 12px 28px; border-radius: 4px;
-  transition: opacity 0.2s, transform 0.2s;
+  padding: 13px 30px; border-radius: 36px;
+  box-shadow: 0 4px 24px rgba(247,183,51,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); text-decoration: none; }
-.btn-primary.large { padding: 16px 40px; font-size: 15px; }
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(247,183,51,0.5);
+  text-decoration: none; color: #000;
+}
+.btn-primary.large { padding: 16px 42px; font-size: 14px; }
 
+/* Ghost CTA — crimson border */
 .btn-ghost {
   display: inline-block;
-  border: 1px solid var(--border);
-  color: var(--muted); font-size: 13px;
-  padding: 12px 24px; border-radius: 4px;
-  transition: color 0.2s, border-color 0.2s;
+  border-radius: 36px; padding: 13px 26px;
+  font-size: 12px; letter-spacing: 0.06em;
+  color: var(--muted);
+  background: transparent;
+  /* Gradient border trick */
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+  transition: color 0.2s, box-shadow 0.2s;
 }
-.btn-ghost:hover { color: var(--green); border-color: var(--green); text-decoration: none; }
+.btn-ghost:hover {
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px rgba(247,183,51,0.5), 0 0 16px rgba(247,183,51,0.1);
+  text-decoration: none;
+}
 
-/* ── Avatar Frame ─────────────────────────────────────────── */
+/* ── Avatar Frame ─────────────────────────────────────────────── */
 .hero-avatar { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 
 .avatar-frame {
   position: relative;
   width: 280px; height: 420px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, rgba(0,255,136,0.05) 0%, transparent 70%);
-  box-shadow: 0 0 40px rgba(0,255,136,0.1), inset 0 0 40px rgba(0,0,0,0.4);
+  /* Gold → crimson gradient border */
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    linear-gradient(160deg, rgba(247,183,51,0.5), rgba(212,43,43,0.3), rgba(247,183,51,0.1)) border-box;
+  border: 1px solid transparent;
+  /* Inner glow: gold top, red bottom */
+  box-shadow:
+    0 0 0 1px rgba(247,183,51,0.08),
+    0 0 40px rgba(212,43,43,0.12),
+    inset 0 0 60px rgba(0,0,0,0.5);
 }
 
-.avatar-canvas-wrap {
-  position: absolute; inset: 0;
+/* Ambient light inside avatar frame */
+.avatar-frame::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(247,183,51,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(212,43,43,0.07) 0%, transparent 60%);
 }
+
+.avatar-canvas-wrap { position: absolute; inset: 0; }
 
 .avatar-hud {
-  position: absolute; bottom: 12px; left: 12px;
+  position: absolute; bottom: 14px; left: 14px; z-index: 10;
   display: flex; align-items: center; gap: 6px;
-  background: rgba(0,0,0,0.7);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 4px; padding: 4px 10px;
-  font-size: 10px; letter-spacing: 0.12em;
+  background: rgba(5,5,9,0.82);
+  border: 1px solid rgba(247,183,51,0.2);
+  border-radius: 6px; padding: 5px 12px;
+  font-size: 10px; letter-spacing: 0.14em;
   font-family: var(--font-head);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(8px);
 }
 
 .hud-dot {
   width: 6px; height: 6px; border-radius: 50%;
   animation: pulse 1.5s ease-in-out infinite;
-  flex-shrink: 0;
-  transition: background 0.4s;
+  flex-shrink: 0; transition: background 0.4s;
 }
 
 .avatar-scanline {
-  position: absolute; inset: 0; pointer-events: none;
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: repeating-linear-gradient(
     0deg,
     transparent,
     transparent 2px,
-    rgba(0,0,0,0.06) 2px,
-    rgba(0,0,0,0.06) 4px
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
   );
 }
 
 .avatar-caption {
-  font-size: 11px; color: var(--muted); letter-spacing: 0.08em;
+  font-size: 10px; color: var(--muted);
+  letter-spacing: 0.1em; opacity: 0.6;
 }
 
-/* ── States Strip ─────────────────────────────────────────── */
+/* ── States Strip ─────────────────────────────────────────────── */
 .states-strip {
-  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
-  padding: 24px 5vw;
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  padding: 22px 5vw;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg2);
+  /* Subtle gold shimmer line */
+  background-image: linear-gradient(90deg, transparent, rgba(247,183,51,0.04) 50%, transparent);
 }
 
 .state-chip {
   display: flex; align-items: center; gap: 6px;
-  font-size: 11px; letter-spacing: 0.15em;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--muted);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: 20px; padding: 6px 16px;
   transition: all 0.4s;
 }
 .state-chip.active {
   color: var(--chip-color);
   border-color: var(--chip-color);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--chip-color) 30%, transparent);
+  background: rgba(0,0,0,0.3);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--chip-color) 25%, transparent);
 }
 .chip-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--chip-color, #555);
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--chip-color, #333);
   animation: pulse 1.5s ease-in-out infinite;
 }
-.state-chip:not(.active) .chip-dot { background: #333; animation: none; }
+.state-chip:not(.active) .chip-dot { background: #2a2a3a; animation: none; }
 
-/* ── Features ─────────────────────────────────────────────── */
+/* ── Features ─────────────────────────────────────────────────── */
 .features {
-  padding: 80px 5vw;
+  padding: 90px 5vw;
   max-width: 1100px; margin: 0 auto;
   text-align: center;
 }
 .features h2 {
   font-family: var(--font-head);
-  font-size: 32px; font-weight: 700;
-  letter-spacing: 0.1em;
-  margin-bottom: 48px;
-  color: var(--green);
+  font-size: 30px; font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 52px;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  text-align: left;
+  gap: 20px; text-align: left;
 }
 .feature-card {
-  background: var(--bg2);
+  background: var(--bg-card);
+  background-image: var(--grad-card);
   border: 1px solid var(--border);
-  border-radius: 8px; padding: 28px 24px;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  border-radius: 12px; padding: 28px 24px;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+/* Card top accent line */
+.feature-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--grad-fire); opacity: 0;
+  transition: opacity 0.3s;
 }
 .feature-card:hover {
-  border-color: rgba(0,255,136,0.35);
-  box-shadow: 0 0 20px rgba(0,255,136,0.07);
+  border-color: rgba(247,183,51,0.3);
+  box-shadow: 0 0 30px rgba(247,183,51,0.06), var(--shadow-card);
+  transform: translateY(-2px);
 }
-.feature-icon { font-size: 28px; display: block; margin-bottom: 12px; }
+.feature-card:hover::before { opacity: 1; }
+
+.feature-icon { font-size: 26px; display: block; margin-bottom: 14px; }
 .feature-card h3 {
   font-family: var(--font-head);
-  font-size: 13px; letter-spacing: 0.08em;
-  color: var(--cyan); margin-bottom: 10px;
+  font-size: 12px; letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  /* Gold gradient for headings — WicChain DNA */
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
-.feature-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.feature-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
 
-/* ── Architecture ─────────────────────────────────────────── */
+/* ── Architecture ─────────────────────────────────────────────── */
 .arch {
-  padding: 60px 5vw;
+  padding: 70px 5vw;
   background: var(--bg2);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   text-align: center;
+  position: relative; overflow: hidden;
+}
+/* Centered ambient glow orb */
+.arch::before {
+  content: '';
+  position: absolute; width: 500px; height: 300px;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(247,183,51,0.05) 0%, transparent 70%);
+  pointer-events: none;
 }
 .arch h2 {
   font-family: var(--font-head);
-  font-size: 28px; letter-spacing: 0.1em;
-  color: var(--green); margin-bottom: 40px;
+  font-size: 26px; letter-spacing: 0.12em;
+  margin-bottom: 44px;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .arch-diagram {
   display: flex; align-items: center; justify-content: center;
@@ -272,17 +406,21 @@ a:hover { text-decoration: underline; }
   max-width: 900px; margin: 0 auto;
 }
 .arch-box {
-  background: rgba(0,0,0,0.4);
+  background: rgba(10,10,18,0.9);
   border: 1px solid var(--border);
-  border-radius: 6px; padding: 18px 24px;
+  border-radius: 8px; padding: 18px 24px;
   min-width: 160px;
   display: flex; flex-direction: column; gap: 4px;
 }
 .arch-box.highlight {
-  border-color: var(--green);
-  box-shadow: 0 0 20px rgba(0,255,136,0.15);
+  border-color: rgba(247,183,51,0.4);
+  box-shadow: 0 0 24px rgba(247,183,51,0.1), 0 0 60px rgba(212,43,43,0.06);
+  background-image: var(--grad-card);
 }
-.arch-box span { font-family: var(--font-head); font-size: 12px; letter-spacing: 0.08em; }
+.arch-box span {
+  font-family: var(--font-head); font-size: 11px; letter-spacing: 0.1em;
+  color: var(--text);
+}
 .arch-box small { font-size: 10px; color: var(--muted); }
 .arch-arrow {
   padding: 0 16px;
@@ -290,59 +428,107 @@ a:hover { text-decoration: underline; }
   text-align: center; line-height: 1.4;
   white-space: nowrap;
 }
-.arch-arrow::before { content: '──▶'; display: block; font-size: 16px; color: var(--green); margin-bottom: 4px; }
+.arch-arrow::before {
+  content: '──▶'; display: block; font-size: 16px;
+  /* Gold arrow */
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
 
-/* ── Download ─────────────────────────────────────────────── */
+/* ── Download ─────────────────────────────────────────────────── */
 .download {
-  padding: 80px 5vw;
+  padding: 90px 5vw;
   display: flex; justify-content: center;
+  position: relative;
 }
 .download-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 12px; padding: 48px 56px;
+  background: var(--bg-card);
+  /* Gold gradient border — WicChain premium feel */
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 20px; padding: 52px 60px;
   text-align: center; max-width: 560px;
-  box-shadow: 0 0 60px rgba(0,255,136,0.08);
+  box-shadow:
+    0 0 0 1px rgba(247,183,51,0.15),
+    0 0 80px rgba(247,183,51,0.08),
+    0 0 40px rgba(212,43,43,0.05),
+    var(--shadow-card);
+  position: relative; overflow: hidden;
+}
+/* Card shimmer top */
+.download-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--grad-hero);
 }
 .download-card h2 {
   font-family: var(--font-head);
-  font-size: 28px; letter-spacing: 0.1em;
-  color: var(--green); margin-bottom: 12px;
+  font-size: 26px; letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
-.download-card p { color: var(--muted); margin-bottom: 32px; font-size: 14px; }
+.download-card p { color: var(--muted); margin-bottom: 32px; font-size: 14px; line-height: 1.7; }
 .dl-actions { margin-bottom: 28px; }
 .dl-stack {
-  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
 }
 .dl-stack span {
   font-size: 10px; letter-spacing: 0.1em;
   color: var(--muted);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 3px; padding: 3px 10px;
+  border: 1px solid rgba(247,183,51,0.12);
+  border-radius: 4px; padding: 3px 10px;
+  background: rgba(247,183,51,0.03);
 }
 
-/* ── Footer ───────────────────────────────────────────────── */
+/* ── Footer ───────────────────────────────────────────────────── */
 .footer {
   display: flex; justify-content: space-between; align-items: center;
   padding: 20px 32px;
   border-top: 1px solid var(--border);
   font-size: 11px; color: var(--muted);
   letter-spacing: 0.08em;
+  background: var(--bg2);
+}
+.footer a { color: var(--muted); }
+.footer a:hover { color: var(--primary); }
+
+/* ── Scorpion glow animation ──────────────────────────────────── */
+@keyframes scorpion-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(212,43,43,0.7))
+            drop-shadow(0 0 14px rgba(247,183,51,0.15));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(212,43,43,0.9))
+            drop-shadow(0 0 28px rgba(247,183,51,0.3));
+  }
 }
 
-/* ── Animations ───────────────────────────────────────────── */
+/* ── Pulse ────────────────────────────────────────────────────── */
 @keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  50%       { opacity: 0.25; }
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
+/* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 40px;
+  }
+  .hero::before, .hero::after { display: none; }
   .hero-sub { margin: 0 auto 36px; }
   .hero-actions { justify-content: center; }
   .hero-avatar { order: -1; }
+  .hero-scorpion { width: 130px; height: 130px; }
   .arch-diagram { flex-direction: column; }
   .arch-arrow { transform: rotate(90deg); }
-  .download-card { padding: 32px 24px; }
+  .download-card { padding: 36px 24px; }
 }
