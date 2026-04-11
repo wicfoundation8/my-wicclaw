@@ -66,7 +66,7 @@ export default function App(): JSX.Element {
         <div className="nav-links">
           <a href="#features">Features</a>
           <a href="#avatar">Live Demo</a>
-          <a href="https://github.com/wicfo/my-wicclaw" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/wicfoundation8/my-wicclaw" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </nav>
 
@@ -88,13 +88,13 @@ export default function App(): JSX.Element {
           <div className="hero-actions">
             <a
               className="btn-primary"
-              href="https://github.com/wicfo/my-wicclaw/releases/latest"
+              href="https://github.com/wicfoundation8/my-wicclaw/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
             >
               ↓ Download for Windows
             </a>
-            <a className="btn-ghost" href="https://github.com/wicfo/my-wicclaw" target="_blank" rel="noopener noreferrer">
+            <a className="btn-ghost" href="https://github.com/wicfoundation8/my-wicclaw" target="_blank" rel="noopener noreferrer">
               View on GitHub →
             </a>
           </div>
@@ -173,7 +173,7 @@ export default function App(): JSX.Element {
           <div className="dl-actions">
             <a
               className="btn-primary large"
-              href="https://github.com/wicfo/my-wicclaw/releases/latest"
+              href="https://github.com/wicfoundation8/my-wicclaw/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -192,7 +192,7 @@ export default function App(): JSX.Element {
       {/* ── Footer ────────────────────────────────────────── */}
       <footer className="footer">
         <span>MY WICCLAW · WicChain Protocol</span>
-        <a href="https://github.com/wicfo/my-wicclaw" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/wicfoundation8/my-wicclaw" target="_blank" rel="noopener noreferrer">GitHub</a>
       </footer>
     </div>
   )
